@@ -1,0 +1,29 @@
+Comandos psql
+
+Comando para abrir o PostgreSQL no terminal = 
+psql -h localhost -U bookworms_user -d bookworms -W
+
+\dt -> lista as tabelas
+\d nome_tabela -> ver colunas de uma tabela
+\l lista os bancos de dados
+\conninfo -> mostra informações da conexão
+\q -> sai do PostgreSQL
+
+
+SELECT * FROM usuarios;
+SELECT * FROM livros;
+SELECT * FROM registros_leitura;
+
+
+registros associados aos respectivos usuários:
+
+SELECT
+    u.nome_usuario,
+    r.titulo_livro,
+    r.paginas_lidas,
+    r.total_paginas,
+    r.data_leitura,
+    r.observacoes
+FROM usuarios u
+INNER JOIN registros_leitura r
+    ON u.id = r.usuario_ORDER BY r.data_leitura;pp

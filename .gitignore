@@ -1,0 +1,37 @@
+# Dependências do Node.js
+node_modules/
+
+# Arquivos compilados e builds
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Variáveis de ambiente e credenciais
+.env
+.env.*
+!.env.example
+
+# Arquivos locais e temporários
+*.local
+.temp/
+.tmp/
+*.log
+logs/
+
+# Arquivos de sistema
+.DS_Store
+Thumbs.db
+
+# Editores e IDEs
+.idea/
+.vscode/
+
+# Configurações locais de ferramentas
+.claude/
+
+# Relatórios de diagnóstico
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+# Arquivos do Postman (não enviar ao GitHub)
+postman/
