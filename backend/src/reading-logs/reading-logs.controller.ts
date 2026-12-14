@@ -18,9 +18,9 @@ import { ReadingLogsService } from './reading-logs.service';
  * `usuarioId` (corpo no POST/PUT, query string no GET/DELETE) e o service confere se
  * o registro pertence a esse usuário.
  */
-@Controller('reading-logs')
-export class ReadingLogsController {
-  constructor(private readonly readingLogsService: ReadingLogsService) {}
+  @Controller('reading-logs')
+  export class ReadingLogsController {
+    constructor(private readonly readingLogsService: ReadingLogsService) {}
 
   // POST /reading-logs                         -> RF 010
   @Post()
@@ -32,6 +32,15 @@ export class ReadingLogsController {
   @Get('user/:usuarioId')
   listar(@Param('usuarioId', ParseIntPipe) usuarioId: number) {
     return this.readingLogsService.listar(usuarioId);
+  }
+
+  // GET /reading-logs/user/:usuarioId/pages-by-book
+  // Retorna o total de páginas lidas por livro para cada usuário.
+  @Get('user/:usuarioId/pages-by-book')
+  totalPaginasPorLivro(
+    @Param('usuarioId', ParseIntPipe) usuarioId: number,
+  ) {
+    return this.readingLogsService.totalPaginasPorLivro(usuarioId);
   }
 
   // GET /reading-logs/:id?usuarioId=1          -> RF 011 (detalhe)

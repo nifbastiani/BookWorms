@@ -86,6 +86,30 @@ export class ReadingLogsService {
     return { registros: resultado.rows };
   }
 
+
+  // ------------------------------------------------------ Total de páginas por livro
+  async totalPaginasPorLivro(usuarioId: number) {
+    await this.exigirUsuarioAtivo(usuarioId);
+
+    const resultado = await this.databaseService.query(
+      `SELECT
+          r.livro_id,
+          l.titulo AS titulo_livro,
+          SUM(r.paginas_lidas)::int AS total_paginas_lidas
+       FROM registros_leitura r
+       JOIN livros l ON l.id = r.livro_id
+       WHERE r.usuario_id = $1
+       GROUP BY r.livro_id, l.titulo
+       ORDER BY l.titulo ASC`,
+      [usuarioId],
+    );
+
+    return {
+      usuarioId,
+      livros: resultado.rows,
+    };
+  }
+
   async detalhar(id: number, usuarioId: number) {
     await this.exigirUsuarioAtivo(usuarioId);
     const registro = await this.buscarDoUsuario(id, usuarioId);
